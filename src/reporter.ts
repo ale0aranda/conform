@@ -2,6 +2,13 @@ import pc from "picocolors";
 
 import type { CheckResult } from "./types.js";
 
+export interface CheckSummary {
+	passed: number;
+	warned: number;
+	failed: number;
+	status: "pass" | "warn" | "fail";
+}
+
 const symbols = {
 	brand: "✦",
 	pass: "✓",
@@ -48,6 +55,10 @@ function renderCheck(result: CheckResult): void {
 	console.log(`${style.color(style.symbol)} ${pc.bold(result.name)}`);
 
 	console.log(`  ${pc.dim(result.message)}`);
+
+	if (result.suggestion) {
+		console.log(`  ${pc.dim(`Fix: ${result.suggestion}`)}`);
+	}
 
 	console.log();
 }
@@ -114,24 +125,17 @@ function renderFailure(passed: number, warned: number, failed: number): void {
 	console.log();
 }
 
-function renderSummary(results: CheckResult[]): void {
+export function summarizeResults(results: CheckResult[]): CheckSummary {
 	const passed = results.filter((result) => result.status === "pass").length;
-
 	const warned = results.filter((result) => result.status === "warn").length;
-
 	const failed = results.filter((result) => result.status === "fail").length;
 
-	if (failed > 0) {
-		renderFailure(passed, warned, failed);
-		return;
-	}
-
-	if (warned > 0) {
-		renderWarning(passed, warned);
-		return;
-	}
-
-	renderSuccess(passed);
+	return {
+		passed,
+		warned,
+		failed,
+		status: failed > 0 ? "fail" : warned > 0 ? "warn" : "pass",
+	};
 }
 
 export function reportResults(results: CheckResult[]): void {
@@ -141,5 +145,17 @@ export function reportResults(results: CheckResult[]): void {
 		renderCheck(result);
 	}
 
-	renderSummary(results);
+	const summary = summarizeResults(results);
+
+	if (summary.status === "fail") {
+		renderFailure(summary.passed, summary.warned, summary.failed);
+		return;
+	}
+
+	if (summary.status === "warn") {
+		renderWarning(summary.passed, summary.warned);
+		return;
+	}
+
+	renderSuccess(summary.passed);
 }

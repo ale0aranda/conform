@@ -5,6 +5,7 @@ export interface CheckResult {
 	name: string;
 	status: CheckStatus;
 	message: string;
+	suggestion?: string;
 }
 
 export interface CheckContext {

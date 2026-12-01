@@ -44,5 +44,7 @@ export const checkNode: Check = () => {
 		name: "Node.js",
 		status: "fail",
 		message: `Node.js >= ${MIN_NODE_VERSION.join(".")} is required`,
+		suggestion:
+			"Upgrade Node.js and declare the supported version in package.json.",
 	};
 };

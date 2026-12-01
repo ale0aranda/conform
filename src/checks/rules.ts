@@ -32,6 +32,7 @@ export const checkRules: Check = async ({ cwd }) => {
 			name: "@ale0aranda/rules",
 			status: "fail",
 			message: "Shared development standards are not installed",
+			suggestion: "Add @ale0aranda/rules to your project dependencies.",
 		};
 	} catch {
 		return {
@@ -39,6 +40,7 @@ export const checkRules: Check = async ({ cwd }) => {
 			name: "@ale0aranda/rules",
 			status: "fail",
 			message: "Unable to read package.json",
+			suggestion: "Check that package.json exists and contains valid JSON.",
 		};
 	}
 };

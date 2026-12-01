@@ -1,7 +1,7 @@
 {
 	"name": "@ale0aranda/conform",
 	"version": "0.1.0",
-	"description": "CLI to verify whether a project conforms to Alejandro Aranda's development standards.",
+	"description": "CLI to check whether a Node.js project follows consistent repository standards.",
 	"type": "module",
 	"license": "MIT",
 	"author": "Alejandro Aranda",
@@ -38,7 +38,7 @@
 		"dev": "tsup --watch",
 		"format": "biome check --write .",
 		"release": "changeset publish",
-		"test": "vitest run --passWithNoTests",
+		"test": "vitest run",
 		"test:watch": "vitest",
 		"version": "changeset version",
 		"prepack": "pnpm check && pnpm build"

@@ -19,6 +19,7 @@ export const checkTypeScript: Check = async ({ cwd }) => {
 			name: "TypeScript",
 			status: "fail",
 			message: "TypeScript configuration is missing",
+			suggestion: "Add a tsconfig.json configuration file to the project root.",
 		};
 	}
 };

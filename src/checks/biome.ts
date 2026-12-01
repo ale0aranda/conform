@@ -19,6 +19,7 @@ export const checkBiome: Check = async ({ cwd }) => {
 			name: "Biome",
 			status: "fail",
 			message: "Biome configuration is missing",
+			suggestion: "Add a biome.json configuration file to the project root.",
 		};
 	}
 };

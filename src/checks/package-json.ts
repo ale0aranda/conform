@@ -21,6 +21,7 @@ export const checkPackageJson: Check = async ({ cwd }) => {
 			name: "package.json",
 			status: "fail",
 			message: "Project manifest is missing",
+			suggestion: "Create a package.json in the project root.",
 		};
 	}
 };

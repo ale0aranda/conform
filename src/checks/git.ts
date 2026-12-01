@@ -19,6 +19,7 @@ export const checkGit: Check = async ({ cwd }) => {
 			name: "Git",
 			status: "fail",
 			message: "Git repository is missing",
+			suggestion: "Run git init in the project root.",
 		};
 	}
 };

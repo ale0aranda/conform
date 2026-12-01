@@ -19,6 +19,7 @@ export const checkPackageManager: Check = async ({ cwd }) => {
 			name: "pnpm",
 			status: "fail",
 			message: "pnpm lockfile is missing",
+			suggestion: "Run pnpm install to create pnpm-lock.yaml.",
 		};
 	}
 };

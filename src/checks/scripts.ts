@@ -29,6 +29,8 @@ export const checkScripts: Check = async ({ cwd }) => {
 			name: "Scripts",
 			status: "fail",
 			message: `Missing scripts: ${missing.join(", ")}`,
+			suggestion:
+				"Add the missing check, test, and build scripts to package.json.",
 		};
 	} catch {
 		return {
@@ -36,6 +38,7 @@ export const checkScripts: Check = async ({ cwd }) => {
 			name: "Scripts",
 			status: "fail",
 			message: "Unable to read package.json",
+			suggestion: "Check that package.json exists and contains valid JSON.",
 		};
 	}
 };
