@@ -1,6 +1,6 @@
 {
 	"name": "@ale0aranda/conform",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "CLI to check whether a Node.js project follows consistent repository standards.",
 	"type": "module",
 	"license": "MIT",
